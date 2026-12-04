@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050912">
+<title>AMIT TOMAR // SHADOW TRACE X</title>
+<style>
+:root{--bg:#050912;--panel:#0a1422;--line:#1b4054;--cyan:#5cecff;--mint:#7dffc3;--muted:#91a8b9;--white:#eef8ff;--red:#ff657a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -15%,#14344c 0,transparent 48%),radial-gradient(circle at 100% 65%,#10263a 0,transparent 30%),#050912;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.19;background-image:linear-gradient(rgba(92,236,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(92,236,255,.12) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#000 4px 5px)}
+header,main,footer{position:relative;z-index:1}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px max(18px,calc((100vw - 1000px)/2));border-bottom:1px solid #24465a;background:#050b14d9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:.14em;font-size:clamp(14px,3vw,19px);color:var(--cyan);text-shadow:0 0 18px #5cecff55}
+.brand small{display:block;font-size:9px;letter-spacing:.22em;color:var(--muted);font-weight:600;margin-top:5px}
+.live{font:700 10px ui-monospace,monospace;letter-spacing:.12em;color:var(--mint);white-space:nowrap}
+.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);margin-right:7px}
+main{width:min(920px,100%);margin:auto;padding:22px 16px 34px}
+.eyebrow{font:700 10px ui-monospace,monospace;letter-spacing:.22em;color:var(--mint);text-transform:uppercase}
+h1{font-size:clamp(34px,9vw,66px);line-height:.98;letter-spacing:-.055em;margin:17px 0 14px;font-weight:900}
+h1 span{color:var(--cyan);text-shadow:0 0 28px #5cecff55}
+.lead{color:#a7bac9;line-height:1.7;font-size:14px;max-width:620px;margin:0}
+.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:25px 0 14px}
+.progress-item{padding:11px 7px;border:1px solid #1b3547;background:#08111d;border-radius:5px;color:#70899a;text-align:center;font:700 9px ui-monospace,monospace;letter-spacing:.08em}
+.progress-item.active{color:var(--cyan);border-color:#4bdcf0;background:#0a2030;box-shadow:0 0 20px #5cecff16}
+.progress-item.done{color:var(--mint);border-color:#327c68}
+.shell{position:relative;border:1px solid #23485d;border-radius:10px;background:linear-gradient(145deg,#0c1a2aee,#07101bee);box-shadow:0 24px 80px #0009,inset 0 1px #ffffff0b;overflow:hidden}
+.shell:before{content:"";height:2px;position:absolute;top:0;left:0;right:0;background:linear-gradient(90deg,transparent,var(--cyan),#8b78ff,transparent);box-shadow:0 0 20px var(--cyan)}
+.screen{display:none;padding:clamp(20px,5vw,38px);min-height:440px}
+.screen.active{display:block;animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(25px,6vw,42px);letter-spacing:-.04em;margin:12px 0;color:#f3faff}
+h2 span{color:var(--cyan)}
+.sub{color:var(--muted);font-size:13px;line-height:1.7}
+.console{border:1px solid #204537;background:#030a0d;border-radius:6px;padding:16px;margin:22px 0;color:#8dffc4;font:12px/2 ui-monospace,SFMono-Regular,monospace;box-shadow:inset 0 0 35px #00d88b0a;overflow-wrap:anywhere}
+.console .dim{color:#6b8c82}
+.notice{border-left:3px solid var(--mint);padding:12px 14px;background:#0b211d;color:#b7dfd0;font-size:12px;line-height:1.6;border-radius:0 5px 5px 0}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+button{font:800 12px ui-monospace,monospace;letter-spacing:.1em;border:1px solid #37677b;border-radius:5px;padding:14px 17px;color:#dffaff;background:#102638;min-height:48px;cursor:pointer;touch-action:manipulation}
+button.primary{color:#031018;background:linear-gradient(110deg,#6beaff,#7dffc3);border-color:transparent;box-shadow:0 7px 25px #5cecff20}
+button:active{transform:scale(.98)}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+.radar-wrap{display:grid;place-items:center;min-height:250px;border:1px solid #1b4a5c;border-radius:7px;position:relative;overflow:hidden;background:linear-gradient(rgba(92,236,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(92,236,255,.07) 1px,transparent 1px),radial-gradient(ellipse,#123b4a,#071321 72%);background-size:25px 25px,25px 25px,auto}
+.radar{width:min(55vw,190px);aspect-ratio:1;border:1px solid #55eaff;border-radius:50%;position:relative;background:repeating-radial-gradient(circle,transparent 0 25%,#5cecff16 26% 26.7%,transparent 27% 49%),conic-gradient(from 0deg,transparent 0 72%,#5cecff44 90%,transparent 100%);box-shadow:0 0 35px #5cecff26;animation:spin 6s linear infinite}
+.radar:before,.radar:after{content:"";position:absolute;background:#5cecff44}
+.radar:before{width:1px;top:0;bottom:0;left:50%}.radar:after{height:1px;left:0;right:0;top:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.radar-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint);top:30%;left:67%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
+.stat{padding:14px;background:#081522;border:1px solid #1b3a4d;border-radius:6px;color:var(--cyan);font:800 22px ui-monospace,monospace}
+.stat small{display:block;font:700 9px ui-monospace,monospace;color:var(--muted);letter-spacing:.1em;margin-top:5px}
+.report-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #1b3545;font-size:13px}
+.report-row span:last-child{color:var(--mint);font:700 11px ui-monospace,monospace;text-align:right}
+footer{text-align:center;color:#6f8798;font:10px ui-monospace,monospace;letter-spacing:.12em;padding:20px 12px 32px}
+@media(max-width:520px){header{padding:14px 15px}.live{font-size:9px}.progress{gap:5px}.progress-item{font-size:8px;padding:10px 3px;letter-spacing:0}.screen{min-height:460px;padding:21px 17px}.actions{gap:8px}.actions button{flex:1;padding:12px 8px;font-size:10px}.stats{gap:6px}.stat{font-size:18px;padding:11px 8px}.stat small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">AT // SHADOW TRACE X<small>CYBERSECURITY SIMULATION INTERFACE</small></div>
+  <div class="live">DEMO MODE ACTIVE</div>
+</header>
+<main>
+  <div class="eyebrow">Operator console / 2026</div>
+  <h1>SHADOW<br><span>TRACE X</span></h1>
+  <p class="lead">A cinematic cybersecurity training experience. Explore the simulated scan, review threat indicators, and generate a demo report.</p>
+
+  <nav class="progress" aria-label="Progress">
+    <div class="progress-item active">01 / INIT</div>
+    <div class="progress-item">02 / SCAN</div>
+    <div class="progress-item">03 / ANALYSIS</div>
+    <div class="progress-item">04 / REPORT</div>
+  </nav>
+
+  <div class="shell">
+    <section class="screen active">
+      <div class="eyebrow">Step 01 / 04 — Initialize</div>
+      <h2>System <span>initialization</span></h2>
+      <p class="sub">Welcome, Operator. The Shadow Trace X training environment is ready. Start the simulation to inspect fictional signals and security indicators.</p>
+      <div class="console"><div class="dim">[BOOT SEQUENCE]</div>CORE SYSTEM ............ READY<br>SIMULATION ENGINE ...... ONLINE<br>PRIVACY SHIELD ......... ENABLED<br>EXTERNAL DATA ACCESS ... DISABLED<br>OPERATOR ............... AMIT TOMAR</div>
+      <div class="notice">SIMULATION NOTICE: This website does not track people, collect device details, or access GPS, camera, or microphone.</div>
+      <div class="actions"><span></span><button class="primary" onclick="go(1)">INITIALIZE SYSTEM&nbsp; →</button></div>
+    </section>
+
+    <section class="screen">
+      <div class="eyebrow">Step 02 / 04 — System scan</div>
+      <h2>Signal <span>radar</span></h2>
+      <p class="sub">Scanning a fictional training network. All nodes and signal values shown below are generated examples.</p>
+      <div class="radar-wrap"><div class="radar"><i class="radar-dot"></i></div></div>
+      <div class="console" id="scanlog"><div class="dim">[SIMULATED SCAN LOG]</div>&gt; Loading synthetic network map... <span style="color:#7dffc3">OK</span><br>&gt; Checking sample indicators... <span style="color:#7dffc3">OK</span><br>&gt; Privacy mode... <span style="color:#7dffc3">ACTIVE</span></div>
+      <div class="stats"><div class="stat">128<small>DEMO NODES</small></div><div class="stat">03<small>TEST ALERTS</small></div><div class="stat">00<small>REAL DEVICES</small></div></div>
+      <div class="actions"><button onclick="go(0)">← BACK</button><button class="primary" onclick="go(2)">ANALYZE&nbsp; →</button></div>
+    </section>
+
+    <section class="screen">
+      <div class="eyebrow">Step 03 / 04 — Analysis</div>
+      <h2>Threat <span>assessment</span></h2>
+      <p class="sub">Example findings for a cybersecurity awareness exercise.</p>
+      <div class="console">
+        <div class="report-row"><span>Phishing indicators</span><span>CHECK SENDER</span></div>
+        <div class="report-row"><span>Password hygiene</span><span>USE UNIQUE KEYS</span></div>
+        <div class="report-row"><span>Multi-factor auth</span><span>RECOMMENDED</span></div>
+        <div class="report-row"><span>Suspicious links</span><span>VERIFY URL</span></div>
+        <div class="report-row"><span>Evidence handling</span><span>PRESERVE LOGS</span></div>
+      </div>
+      <div class="notice">These are general training recommendations, not findings about a real person, account, or device.</div>
+      <div class="actions"><button onclick="go(1)">← BACK</button><button class="primary" onclick="go(3)">VIEW REPORT&nbsp; →</button></div>
+    </section>
+
+    <section class="screen">
+      <div class="eyebrow">Step 04 / 04 — Final report</div>
+      <h2>Mission <span>complete</span></h2>
+      <p class="sub">The demonstration sequence has completed successfully.</p>
+      <div class="console"><div class="dim">[FINAL SIMULATION REPORT]</div>
+        <div class="report-row"><span>Session status</span><span>COMPLETE</span></div>
+        <div class="report-row"><span>Training stages</span><span>04 / 04</span></div>
+        <div class="report-row"><span>Privacy shield</span><span>ACTIVE</span></div>
+        <div class="report-row"><span>Real-world tracking</span><span>NONE</span></div>
+        <div class="report-row"><span>Data collected</span><span>NONE</span></div>
+      </div>
+      <div class="notice">Designed by Amit Tomar. Shadow Trace X is a visual cybersecurity demo, not a real surveillance or investigation tool.</div>
+      <div class="actions"><button onclick="go(2)">← BACK</button><button class="primary" onclick="go(0)">↻ RESTART</button></div>
+    </section>
+  </div>
+</main>
+<footer>AMIT TOMAR&nbsp; · &nbsp;SHADOW TRACE X&nbsp; · &nbsp;SIMULATION ONLY</footer>
+<script>
+let current=0;
+const screens=[...document.querySelectorAll('.screen')];
+const steps=[...document.querySelectorAll('.progress-item')];
+function go(n){
+  current=Math.max(0,Math.min(3,n));
+  screens.forEach((el,i)=>el.classList.toggle('active',i===current));
+  steps.forEach((el,i)=>{
+    el.classList.toggle('active',i===current);
+    el.classList.toggle('done',i<current);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
